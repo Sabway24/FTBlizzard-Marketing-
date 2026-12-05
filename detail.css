@@ -1,0 +1,360 @@
+@import url('https://fonts.cdnfonts.com/css/spartan');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Spartan', sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: url("bg1.webp") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+body.dark-mode {
+    background-color: #0b1026;
+    background-blend-mode: multiply;
+}
+
+body.dark-mode .detail-card {
+    background-color: #111111;
+    color: #ffffff;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+body.dark-mode .image-preview-box {
+    background-color: #1c1c1c;
+    color: #cccccc;
+}
+
+body.dark-mode .info-scroll-box {
+    background-color: #181818;
+    border-color: #2e2e2e;
+    color: #ffffff;
+}
+
+body.dark-mode .info-label,
+body.dark-mode .info-value {
+    color: #ffffff;
+}
+
+body.dark-mode .info-input {
+    background-color: #222222;
+    color: #ffffff;
+    border-color: #444444;
+    color-scheme: dark;
+}
+
+body.dark-mode .info-scroll-box::-webkit-scrollbar-track {
+    background: #181818;
+}
+
+body.dark-mode .info-scroll-box::-webkit-scrollbar-thumb {
+    background: #444444;
+    border-color: #181818;
+}
+
+.side-nav-btn {
+    position: fixed;
+    top: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    gap: 8px;
+    transition: transform 0.2s ease;
+}
+
+.side-nav-btn:hover {
+    transform: translateY(-3px);
+}
+
+.left-btn {
+    left: 28px;
+}
+
+.right-btn {
+    right: 28px;
+}
+
+.circle-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.pink-circle {
+    background-color: #ffc2dc;
+}
+
+.yellow-circle {
+    background-color: #fcf796;
+}
+
+.nav-label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.35;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Central Card Container */
+.detail-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail-card {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px;
+    border: 4px solid #ec4899; /* Illustration: Pink */
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.25s ease;
+}
+
+/* Category Border Colors (Persist even after Edit/Save) */
+.detail-card[data-category-border="illustration"] {
+    border-color: #ec4899; /* Pink */
+}
+
+.detail-card[data-category-border="product"] {
+    border-color: #a855f7; /* Purple */
+}
+
+.detail-card[data-category-border="animation"] {
+    border-color: #3b82f6; /* Blue */
+}
+
+.detail-card[data-category-border="video"] {
+    border-color: #22c55e; /* Green */
+}
+
+.detail-card[data-category-border="brand"] {
+    border-color: #f59e0b; /* Amber/Orange */
+}
+
+.detail-card[data-category-border="vtuber"] {
+    border-color: #06b6d4; /* Cyan/Teal */
+}
+
+/* Product Image Box */
+.image-preview-box {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f3f4f8;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.image-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.image-preview-box.has-image img {
+    display: block;
+}
+
+.image-preview-box.has-image .no-image-placeholder {
+    display: none;
+}
+
+.no-image-placeholder {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Add / Change Image Bar */
+.add-image-bar {
+    width: 100%;
+    padding: 13px 16px;
+    background-color: #ffe3ef;
+    color: #1e1e1e;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.add-image-bar:hover {
+    background-color: #ffd3e6;
+}
+
+/* Scrollable Metadata Container */
+.info-scroll-box {
+    width: 100%;
+    height: 280px;
+    overflow-y: auto;
+    background-color: #ffd6e8;
+    border: 1px solid #f4b8d3;
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-scroll-box::-webkit-scrollbar {
+    width: 14px;
+}
+
+.info-scroll-box::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 999px;
+    margin: 10px 0;
+}
+
+.info-scroll-box::-webkit-scrollbar-thumb {
+    background: #d3d3d3;
+    border-radius: 999px;
+    border: 3px solid #ffffff;
+}
+
+.info-scroll-box::-webkit-scrollbar-thumb:hover {
+    background: #bcbcbc;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222222;
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    line-height: 1.4;
+}
+
+.info-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d49bb5;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #ffffff;
+    color: #222222;
+    outline: none;
+}
+
+select.info-input {
+    cursor: pointer;
+}
+
+.info-input:focus {
+    border-color: #5372f0;
+}
+
+.validation-error {
+    min-height: 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #dc2626;
+    text-align: center;
+}
+
+/* Edit & Delete Buttons */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 2px;
+}
+
+.btn-edit,
+.btn-delete {
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.96);
+}
+
+.btn-edit {
+    background-color: #d6eaff;
+    color: #1c54b2;
+}
+
+.btn-edit.saving {
+    background-color: #c8f7d4;
+    color: #17692c;
+}
+
+.btn-delete {
+    background-color: #ffd6d6;
+    color: #c92a2a;
+}
+
+@media (max-width: 680px) {
+    body {
+        padding-top: 115px;
+    }
+
+    .circle-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .left-btn {
+        left: 14px;
+        top: 14px;
+    }
+
+    .right-btn {
+        right: 14px;
+        top: 14px;
+    }
+}

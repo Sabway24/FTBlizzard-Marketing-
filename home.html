@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Products</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+    <a href="dashboard.html" class="nav-next-btn" title="Go to Dashboard" aria-label="Click next to view the Dashboard">
+        <span class="circle-icon">
+            <i class="fa-solid fa-chevron-right"></i>
+        </span>
+        <span class="nav-label">Click next<br>to view<br>the dashboard</span>
+    </a>
+
+    <header class="hero-header">
+        <h1 class="pixel-title">WELCOME TO OUR HOMEPAGE</h1>
+    </header>
+
+    <section id="feature" class="section-p1">
+        <div class="product-box" data-category="illustration">
+            <img src="illustration.png" alt="illustration">
+            <h1>Illustration</h1>
+        </div>
+
+        <div class="product-box" data-category="video">
+            <img src="video.png" alt="video">
+            <h1>Video Editing</h1>
+        </div>
+
+        <div class="product-box" data-category="vtuber">
+            <img src="vtuber.png" alt="vtuber">
+            <h1>VTuber Model</h1>
+        </div>
+
+        <div class="product-box" data-category="animation">
+            <img src="animation.png" alt="animation">
+            <h1>Animation</h1>
+        </div>
+
+        <div class="product-box" data-category="product">
+            <img src="product.png" alt="product">
+            <h1>Product Design</h1>
+        </div>
+
+        <div class="product-box" data-category="brand">
+            <img src="brand.png" alt="brand">
+            <h1>Brand/Campaign Advertisement</h1>
+        </div>
+    </section>
+
+    <div class="search-controls">
+        <div class="search-box">
+            <div class="row">
+                <input type="text" id="input-box" placeholder="Search digital products" autocomplete="off">
+                <button type="button" id="search-btn" title="Search" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="result-box">
+                <ul>
+                    <li>Illustration</li>
+                    <li>Product</li>
+                    <li>Brand</li>
+                    <li>Vtuber</li>
+                    <li>Video</li>
+                    <li>Animation</li>
+                </ul>
+            </div>
+        </div>
+
+        <button type="button" id="reset-btn" title="Reset search and filter" aria-label="Reset search and filter">
+            <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+            <span>Reset</span>
+        </button>
+
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggel light and dark theme" title="Toggle theme">
+        <span class="theme-option light-opt active">
+            <i class="fa-solid fa-sun"></i>
+        </span>
+        <span class="theme-option dark-opt">
+            <i class="fa-solid fa-moon"></i>
+        </span>
+    </button>
+</div>
+
+    <div class="container">
+        <div class="card-wrapper swiper">
+            <ul class="card-list swiper-wrapper">
+                <li class="card-item swiper-slide add-product-slide" data-category="all">
+                    <a href="product-detail.html?mode=add" class="card-link add-product-card" aria-label="Add Products">
+                        <div class="add-product-inner">
+                            <span class="add-plus-circle">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+                        <p class="add-product-text">Add Products</p>
+                        </div>
+                    </a>
+                </li>
+                <li class="card-item swiper-slide" data-category="illustration">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-illustration">Illustration</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="video">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-video">Video Editing</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="vtuber">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-vtuber">Vtuber Model</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="animation">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-animation">Animation</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="product">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-product">Product Design</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="brand">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-brand">Brand/Campaign Advertisement</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+
+    <div class="container">
+        <div class="card-wrapper-2 swiper">
+            <ul class="card-list-2 swiper-wrapper">
+                <li class="card-item swiper-slide" data-category="illustration">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-illustration">Illustration</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="video">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-video">Video Editing</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="vtuber">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-vtuber">Vtuber Model</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="animation">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-animation">Animation</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="product">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-product">Product Design</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+
+                <li class="card-item swiper-slide" data-category="brand">
+                    <a href="product-detail.html" class="card-link">
+                        <img src="suzu1.PNG" alt="card-image" class="card-image">
+                        <p class="badge-brand">Brand/Campaign Advertisement</p>
+                        <p class="card-username">Suzu</p>
+                        <h2 class="card-title">Couples Taking Pictures</h2>
+                        <button type="button" class="card-button fa-solid fa-circle-arrow-right" aria-label="View product"></button>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

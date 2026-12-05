@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --color-primary: #7380ec;
+    --color-danger: #ff7782;
+    --color-success: #41f1b6;
+    --color-warning: #ffbb55;
+    --color-white: #fff;
+    --color-info-dark: #7d8da1;
+    --color-info-light: #dce1eb;
+    --color-dark: #363949;
+    --color-light: rgba(132, 139, 200, 0.18);
+    --color-primary-variant: #111e88;
+    --color-dark-variant: #677483;
+    --color-background: #f8f9fc;
+
+    --card-border-radius: 2rem;
+    --border-radius-1: 0.4rem;
+    --border-radius-2: 0.8rem;
+    --border-radius-3: 1.2rem;
+
+    --card-padding: 1.6rem;
+    --padding-1: 1.2rem;
+
+    --box-shadow: 0 12px 28px rgba(30, 41, 82, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: 0;
+    border: 0;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 14px;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    background: var(--color-background);
+    overflow-x: hidden;
+    color: var(--color-dark);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.container {
+    width: 96%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+a {
+    color: var(--color-dark);
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 1.7rem;
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+h3 {
+    font-size: 0.9rem;
+}
+
+small {
+    font-size: 0.75rem;
+}
+
+.text-muted {
+    color: var(--color-info-dark);
+}
+
+p {
+    color: var(--color-dark-variant);
+}
+
+.primary {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.danger {
+    color: var(--color-danger);
+    font-weight: 700;
+}
+
+.success {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.warning {
+    color: #d97706;
+    font-weight: 700;
+}
+
+/* Top-Left Pink Back Button (Untouched in Dark Mode) */
+.back-product-btn {
+    position: fixed;
+    top: 20px;
+    left: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s ease;
+}
+
+.back-product-btn:hover {
+    transform: translateY(-2px);
+}
+
+.back-circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: #ffbae1;
+    color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.back-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.25;
+    color: #1a1a1a;
+}
+
+main {
+    padding: 1.5rem 0 2.5rem;
+}
+
+/* Banner Header */
+.dashboard-header {
+    text-align: center;
+    padding: 0.4rem 90px 1rem;
+}
+
+.banner-title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ff7eb9 0%, #ff9a76 45%, #ffe66d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px #111111;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+}
+
+/* Controls Row: Date + Monthly/Yearly + Dropdowns + Theme Toggle */
+.controls-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0.4rem 0 1.2rem;
+    padding-left: 70px;
+}
+
+main .date {
+    display: inline-flex;
+    align-items: center;
+    background: #e2e6ee;
+    border-radius: 10px;
+    padding: 0.55rem 1.2rem;
+    height: 44px;
+}
+
+main .date input[type='date'] {
+    background: transparent;
+    color: #1e2433;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.filter-controls-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn,
+.filter-select {
+    height: 44px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    background: #e2e6ee;
+    color: #1e2433;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-btn:hover,
+.filter-select:hover {
+    background: #d3d9e6;
+    transform: translateY(-1px);
+}
+
+.filter-btn.active {
+    background: #7380ec;
+    color: #ffffff;
+}
+
+/* Light / Dark Theme Toggle */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    background: #3d3d3d;
+    border-radius: 10px;
+    padding: 3px;
+    height: 44px;
+    cursor: pointer;
+}
+
+.theme-option {
+    width: 44px;
+    height: 38px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.theme-option .fa-solid {
+    font-size: 16px;
+}
+
+.theme-option.light-opt .fa-solid {
+    color: #f39c12;
+}
+
+.theme-option.dark-opt .fa-solid {
+    color: #ffffff;
+}
+
+.theme-option.active {
+    background-color: #ffffff;
+}
+
+/* Top Grid: 3 Summary Cards + Pie Chart */
+.top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.top-grid > *,
+.bottom-grid > * {
+    min-width: 0;
+}
+
+main .insight {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.6rem;
+}
+
+/* Top Summary Cards keep their gradient colors in both light & dark mode */
+main .insight > div {
+    padding: var(--card-padding);
+    border-radius: 18px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #111111;
+}
+
+main .insight > div:hover {
+    transform: translateY(-3px);
+}
+
+main .insight > div.sales {
+    background: linear-gradient(135deg, #8fd3f4 0%, #c2e9fb 100%);
+}
+
+main .insight > div.expenses {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 60%, #fff3b0 100%);
+}
+
+main .insight > div.roi {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 45%, #ffe680 100%);
+}
+
+main .insight > div h3,
+main .insight > div h1,
+main .insight > div p,
+main .insight > div small {
+    color: #111111 !important;
+}
+
+main .insight > div span {
+    background: rgba(255, 255, 255, 0.75);
+    width: 3rem;
+    height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #111111;
+    font-size: 1.8rem;
+}
+
+main .insight > div .middle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+main .insight h3 {
+    margin: 0.9rem 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+main .insight h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+main .insight .progress {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+main .insight .number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main .insight .number p {
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+main .insight svg {
+    width: 82px;
+    height: 82px;
+}
+
+main .insight svg circle {
+    fill: none;
+    stroke: #1e293b;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transform: translate(3px, 3px);
+    stroke-dasharray: 226;
+    stroke-dashoffset: 40.68;
+    transition: stroke-dashoffset 0.35s ease;
+}
+
+main .insight small {
+    margin-top: 1.2rem;
+    display: block;
+    font-weight: 500;
+}
+
+/* Pie Section */
+.pie-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0;
+}
+
+.category-pill {
+    background: #dff0d8;
+    color: #1b2e1b;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0.45rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    align-self: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.chart-card {
+    background: var(--color-white);
+    padding: 1.2rem;
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    width: 100%;
+    min-width: 0;
+}
+
+.pie-card {
+    width: 100%;
+    min-height: 190px;
+}
+
+#piechart {
+    width: 100%;
+    min-width: 0;
+    height: 175px;
+}
+
+/* Bottom Grid: Bar Chart, Line Chart, and Recent Orders Table on Right */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) minmax(250px, 1fr) minmax(360px, 1.55fr);
+    gap: 1.4rem;
+    align-items: start;
+    margin-top: 1.5rem;
+}
+
+.bar-card,
+.line-card {
+    width: 100%;
+    min-height: 310px;
+    margin-top: 2.35rem;
+}
+
+#barchart,
+#roilinechart {
+    width: 100%;
+    min-width: 0;
+    height: 275px;
+}
+
+/* Recent Orders Table (Preserved Original Design) */
+main .recent-orders {
+    margin-top: 0;
+}
+
+main .recent-orders h2 {
+    margin-bottom: 0.8rem;
+}
+
+main .recent-orders table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+main .recent-orders .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--color-white);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+main .recent-orders table:hover {
+    box-shadow: none;
+}
+
+main .recent-orders th,
+main .recent-orders td {
+    padding: 0.9rem 1rem;
+    white-space: nowrap;
+}
+
+main table tbody td {
+    height: 2.8rem;
+    border-bottom: 1px solid var(--color-light);
+    color: var(--color-dark-variant);
+}
+
+main table tbody tr:last-child td {
+    border: none;
+}
+
+.row-action-btn {
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.row-action-btn:hover {
+    background: rgba(115, 128, 236, 0.16);
+}
+
+main .recent-orders a {
+    text-align: center;
+    display: block;
+    margin: 1rem auto;
+}
+
+/* Order Action Menu Popover */
+.order-action-menu {
+    position: fixed;
+    z-index: 1200;
+    background: var(--color-white);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    min-width: 145px;
+    border: 1px solid var(--color-info-light);
+}
+
+.order-action-menu[hidden] {
+    display: none;
+}
+
+.action-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.action-menu-item:hover {
+    background: var(--color-light);
+}
+
+.action-menu-item .material-icons-sharp {
+    font-size: 18px;
+}
+
+.action-menu-item.danger-text {
+    color: #dc2626;
+}
+
+/* ==========================================================================
+   DARK MODE: Old Navy Blue Background & Cards, White Text, White Shadows
+   ========================================================================== */
+body.dark-mode {
+    background-color: #091126;
+    color: #ffffff;
+}
+
+body.dark-mode .back-label {
+    color: #ffffff;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode a,
+body.dark-mode .text-muted,
+body.dark-mode main table tbody td {
+    color: #ffffff;
+}
+
+body.dark-mode main .date,
+body.dark-mode .filter-btn,
+body.dark-mode .filter-select {
+    background: #122042;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+}
+
+body.dark-mode .filter-select option {
+    background: #122042;
+    color: #ffffff;
+}
+
+body.dark-mode .filter-btn.active {
+    background: #7380ec;
+    color: #ffffff;
+}
+
+body.dark-mode main .date input[type='date'] {
+    color: #ffffff;
+    color-scheme: dark;
+}
+
+body.dark-mode .theme-toggle {
+    background: #122042;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+}
+
+body.dark-mode .theme-option.dark-opt.active {
+    background-color: #1e3263;
+}
+
+body.dark-mode .category-pill {
+    background: #132347;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.28);
+}
+
+body.dark-mode .chart-card,
+body.dark-mode main .recent-orders .table-wrap,
+body.dark-mode .order-action-menu {
+    background-color: #0e1a38;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.dark-mode .action-menu-item {
+    color: #ffffff;
+}
+
+body.dark-mode .action-menu-item.danger-text {
+    color: #ff7782;
+}
+
+body.dark-mode main table tbody td {
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+body.dark-mode main table tbody td.success {
+    color: #4ade80;
+}
+
+body.dark-mode main table tbody td.warning {
+    color: #fbbf24;
+}
+
+body.dark-mode main table tbody td.primary {
+    color: #93c5fd;
+}
+
+@media screen and (max-width: 1180px) {
+    .top-grid,
+    .bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    main .insight,
+    .bar-card,
+    .line-card {
+        margin-top: 0.5rem;
+    }
+
+    .controls-row {
+        padding-left: 0;
+        justify-content: center;
+    }
+}

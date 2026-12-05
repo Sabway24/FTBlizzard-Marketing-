@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('bg.webp') no-repeat center center;
+    background-size: cover;
+    padding: 24px 16px;
+    position: relative;
+}
+
+/* Top-Left Brand Badge */
+.brand-badge {
+    position: fixed;
+    top: 16px;
+    left: 20px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    padding: 6px 14px 6px 8px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.brand-name {
+    font-size: 13px;
+    font-weight: 900;
+    color: #1e3a8a;
+    letter-spacing: 0.4px;
+}
+
+.brand-sub {
+    font-size: 9px;
+    font-weight: 800;
+    color: #0284c7;
+    letter-spacing: 1px;
+}
+
+/* Center Stack */
+.page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+}
+
+/* MARKETING DEPARTMENT Title */
+.dept-heading {
+    font-size: clamp(1.3rem, 3.2vw, 2.05rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #ff7eb3 0%, #c084fc 55%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.2px #1e1b4b;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+}
+
+/* Glass Card Wrapper */
+.wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    height: 525px;
+    background: rgba(235, 240, 248, 0.62);
+    border: 2.5px solid #141414;
+    border-radius: 34px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.wrapper.active {
+    height: 525px;
+}
+
+.wrapper .form-box {
+    width: 100%;
+    padding: 32px 36px;
+}
+
+.wrapper .form-box.login {
+    transition: transform 0.22s ease;
+    transform: translateX(0);
+}
+
+.wrapper.active .form-box.login {
+    transition: none;
+    transform: translateX(-420px);
+}
+
+.wrapper .form-box.signup {
+    position: absolute;
+    transition: none;
+    transform: translateX(420px);
+}
+
+.wrapper.active .form-box.signup {
+    transition: transform 0.22s ease;
+    transform: translateX(0);
+}
+
+.form-box h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #111111;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 48px;
+    border-bottom: 2px solid #181818;
+    margin: 26px 0;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    color: #181818;
+    font-weight: 600;
+    pointer-events: none;
+    transition: 0.25s ease;
+}
+
+.input-box input:focus ~ label,
+.input-box input:not(:placeholder-shown) ~ label,
+.input-box input:valid ~ label {
+    top: -8px;
+    font-size: 0.78rem;
+    color: #1d4ed8;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    color: #111111;
+    font-weight: 600;
+    padding: 0 34px 0 4px;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.25rem;
+    color: #111111;
+    display: flex;
+    align-items: center;
+}
+
+.remember-forgot {
+    font-size: 0.82rem;
+    color: #111111;
+    font-weight: 600;
+    margin: -10px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remember-forgot label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.remember-forgot label input {
+    accent-color: #111111;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.remember-forgot a {
+    color: #111111;
+    text-decoration: none;
+}
+
+.remember-forgot a:hover {
+    text-decoration: underline;
+}
+
+.form-message {
+    min-height: 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #b91c1c;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.btn {
+    width: 100%;
+    height: 46px;
+    background: #09090b;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 700;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+    background: #1f2937;
+    transform: translateY(-1px);
+}
+
+.signup-login,
+.login-signup {
+    font-size: 0.85rem;
+    color: #111111;
+    text-align: center;
+    font-weight: 600;
+    margin: 18px 0 4px;
+}
+
+.signup-login p a,
+.login-signup p a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.signup-login p a:hover,
+.login-signup p a:hover {
+    text-decoration: underline;
+}

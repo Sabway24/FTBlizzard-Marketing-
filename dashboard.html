@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Top-Left Pink Back Button -->
+    <a href="home.html" class="back-product-btn" title="Go back to product" aria-label="Go back to product">
+        <span class="back-circle">
+            <i class="fa-solid fa-chevron-left"></i>
+        </span>
+        <span class="back-label">Go back to<br>homepage</span>
+    </a>
+
+    <div class="container">
+        <main>
+            <header class="dashboard-header">
+                <h1 class="banner-title">WELCOME TO OUR DASHBOARD</h1>
+            </header>
+
+            <div class="controls-row">
+                <div class="date">
+                    <input type="date" id="dashboard-date" value="2026-11-30" min="2026-01-01" max="2026-12-31">
+                </div>
+
+                <div class="filter-controls-group">
+                    <select id="month-select" class="filter-select" aria-label="Select Month">
+                        <option value="01">Jan</option>
+                        <option value="02">Feb</option>
+                        <option value="03">Mar</option>
+                        <option value="04">Apr</option>
+                        <option value="05">May</option>
+                        <option value="06">Jun</option>
+                        <option value="07">Jul</option>
+                        <option value="08">Aug</option>
+                        <option value="09">Sep</option>
+                        <option value="10">Oct</option>
+                        <option value="11" selected>Nov</option>
+                        <option value="12">Dec</option>
+                    </select>
+
+                    <button type="button" id="show-all-month-btn" class="filter-btn" data-mode="all_months">
+                        Show All Month
+                    </button>
+                </div>
+
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+                    <span class="theme-option light-opt active">
+                        <i class="fa-solid fa-sun"></i>
+                    </span>
+                    <span class="theme-option dark-opt">
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                </button>
+
+                <button type="button" id="reset-dashboard-btn" class="filter-btn" title="Reset filters and restore default 2026 data">
+                    Reset
+                </button>
+            </div>
+
+            <!-- Top Row: 3 Summary Cards + Category Pie Chart -->
+            <div class="top-grid">
+                <div class="insight">
+                    <!------ SALES ------>
+                    <div class="sales">
+                        <span class="material-icons-sharp">analytics</span>
+                        <div class="middle">
+                            <div class="left">
+                                <h3>Total Sales</h3>
+                                <h1 id="kpi-sales">RM 7,940</h1>
+                            </div>
+                            <div class="progress">
+                                <svg><circle cx="38" cy="38" r="36"></circle></svg>
+                                <div class="number"><p id="kpi-sales-pct">82%</p></div>
+                            </div>
+                        </div>
+                        <small class="kpi-scope" id="kpi-sales-scope">11.2026</small>
+                    </div>
+
+                    <!------ EXPENSES ------>
+                    <div class="expenses">
+                        <span class="material-icons-sharp">bar_chart</span>
+                        <div class="middle">
+                            <div class="left">
+                                <h3>Total Expenses</h3>
+                                <h1 id="kpi-expenses">RM 3,410</h1>
+                            </div>
+                            <div class="progress">
+                                <svg><circle cx="38" cy="38" r="36"></circle></svg>
+                                <div class="number"><p id="kpi-expenses-pct">43%</p></div>
+                            </div>
+                        </div>
+                        <small class="kpi-scope" id="kpi-expenses-scope">11.2026</small>
+                    </div>
+
+                    <!------ NET PROFIT & ROI ------>
+                    <div class="roi">
+                        <span class="material-icons-sharp">stacked_line_chart</span>
+                        <div class="middle">
+                            <div class="left">
+                                <h3>Total Net Profit</h3>
+                                <h1 id="kpi-profit">RM 4,530</h1>
+                            </div>
+                            <div class="progress">
+                                <svg><circle cx="38" cy="38" r="36"></circle></svg>
+                                <div class="number"><p id="kpi-roi-pct">133%</p></div>
+                            </div>
+                        </div>
+                        <small class="kpi-scope" id="kpi-roi-label">ROI: 132.8% (11.2026)</small>
+                    </div>
+                </div>
+
+                <div class="pie-section">
+                    <div class="category-pill" id="pie-pill">Product Categories (%) — 11.2026</div>
+                    <div class="chart-card pie-card">
+                        <div id="piechart"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Bar Chart (Sales, Expenses, Net Profit), ROI Line Chart, and Recent Orders Table on Right -->
+            <div class="bottom-grid">
+                <div class="chart-card bar-card">
+                    <div id="barchart"></div>
+                </div>
+
+                <div class="chart-card line-card">
+                    <div id="roilinechart"></div>
+                </div>
+
+                <!------ RECENT ORDERS (Right Side, Design Preserved) ------>
+                <div class="recent-orders">
+                    <h2 id="orders-heading">Recent Orders (11.2026)</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Product Number</th>
+                                    <th>Product Category</th>
+                                    <th>Customer's Name</th>
+                                    <th>Total Payment</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders-body"></tbody>
+                        </table>
+                    </div>
+                    <a href="#" id="show-all-orders-link">Show Less</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Action Menu Popover for Edit / Delete -->
+    <div id="order-action-menu" class="order-action-menu" hidden>
+        <button type="button" id="edit-order-btn" class="action-menu-item">
+            <span class="material-icons-sharp">edit</span> Edit Order
+        </button>
+        <button type="button" id="delete-order-btn" class="action-menu-item danger-text">
+            <span class="material-icons-sharp">delete</span> Delete Order
+        </button>
+    </div>
+
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

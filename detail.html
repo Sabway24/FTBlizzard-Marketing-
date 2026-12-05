@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="detail.css">
+</head>
+
+<body>
+    <!-- Top-Left Back Button -->
+    <a href="home.html" class="side-nav-btn left-btn" title="Go back to homepage" aria-label="Go back to homepage">
+        <span class="circle-icon pink-circle">
+            <i class="fa-solid fa-chevron-left"></i>
+        </span>
+        <span class="nav-label">Go back to<br>homepage</span>
+    </a>
+
+    <!-- Top-Right Next Button -> dashboard.html -->
+    <a href="dashboard.html" class="side-nav-btn right-btn" title="Click next to view the dashboard" aria-label="Click next to view the dashboard">
+        <span class="circle-icon yellow-circle">
+            <i class="fa-solid fa-chevron-right"></i>
+        </span>
+        <span class="nav-label">Click next to<br>view the<br>dashboard</span>
+    </a>
+
+    <!-- Central Product Detail Card -->
+    <main class="detail-wrapper">
+        <div class="detail-card" id="detail-card" data-category-border="illustration">
+            <!-- Product Preview Image -->
+            <div class="image-preview-box" id="image-preview-box">
+                <img id="detail-image" src="" alt="Product preview">
+                <span class="no-image-placeholder" id="no-image-placeholder">No image (optional)</span>
+            </div>
+
+            <!-- Add / Change Image Bar (Top) -->
+            <label for="image-upload" class="add-image-bar" id="image-action-label">
+                <i class="fa-solid fa-plus" id="image-action-icon"></i>
+                <span id="image-action-text">Add image</span>
+            </label>
+            <input type="file" id="image-upload" accept="image/*" hidden>
+
+            <!-- Scrollable Metadata Container -->
+            <div class="info-scroll-box" id="info-scroll-box">
+                <div class="info-item">
+                    <span class="info-label">Product Category:</span>
+                    <span class="info-value"
+                        data-field="category"
+                        data-input-type="select"
+                        data-options="Illustration,Product Design,Animation,Video Editing,Brand/Campaign Advertisement,VTuber Model">Illustration</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Product Title:</span>
+                    <span class="info-value"
+                        data-field="title"
+                        data-input-type="text">Couples Taking Pictures</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Customer Name:</span>
+                    <span class="info-value"
+                        data-field="customerName"
+                        data-input-type="text">Suzu</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Start Date:</span>
+                    <span class="info-value"
+                        data-field="startDate"
+                        data-input-type="date">2025-09-24</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value"
+                        data-field="status"
+                        data-input-type="select"
+                        data-options="Completed,Pending,Cancelled">Completed</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">End Date:</span>
+                    <span class="info-value"
+                        data-field="endDate"
+                        data-input-type="date">2025-09-28</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">PIC:</span>
+                    <span class="info-value"
+                        data-field="pic"
+                        data-input-type="select"
+                        data-options="Syahira,Umar,Amir,Hanna,Zulaikha">Syahira</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Total Selling Price (RM):</span>
+                    <span class="info-value"
+                        data-field="sellingPrice"
+                        data-input-type="text">RM 2,800</span>
+                </div>
+            </div>
+
+            <p class="validation-error" id="validation-error" aria-live="polite"></p>
+
+            <!-- Edit & Delete Buttons (Kept) -->
+            <div class="action-buttons">
+                <button type="button" id="edit-btn" class="btn-edit">Edit</button>
+                <button type="button" id="delete-btn" class="btn-delete">Delete</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="detail.js"></script>
+</body>
+
+</html>
